@@ -1,0 +1,29 @@
+# SPDX-FileCopyrightText: 2026 Guild Technology Solutions
+# SPDX-License-Identifier: Apache-2.0
+name: reuse
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  reuse-lint:
+    name: FSFE REUSE v3.3 & Claim Hygiene
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+      - name: Install hash-pinned REUSE CLI
+        run: python3 -m pip install --no-cache-dir --require-hashes -r .github/requirements/ci-reuse.txt
+      - name: Verify FSFE REUSE v3.3 compliance
+        run: reuse lint

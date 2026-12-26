@@ -1,11 +1,20 @@
 version = 1
 
 [[annotations]]
-path = ["profile/README.md", "SECURITY.md", "CODE_OF_CONDUCT.md", "NOTICE"]
+path = [
+  "profile/README.md",
+  "SECURITY.md",
+  "CODE_OF_CONDUCT.md",
+  "CONTRIBUTING.md",
+  "NOTICE",
+]
 SPDX-FileCopyrightText = "2026 Guild Technology Solutions"
 SPDX-License-Identifier = "CC-BY-4.0"
 
 [[annotations]]
-path = ["LIC/**"]
+path = [
+  "REUSE.toml",
+  ".github/requirements/ci-reuse.txt",
+]
 SPDX-FileCopyrightText = "2026 Guild Technology Solutions"
 SPDX-License-Identifier = "Apache-2.0"
